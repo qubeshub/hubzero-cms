@@ -12,7 +12,7 @@ $responses = $this->responses;
 
 ?>
 
-<ul class="responses-list">
+<ul class="fr-list">
 	<?php
 		foreach ($responses as $response):
 			$this->view('_response_item')

@@ -8,9 +8,9 @@
 // No direct access
 defined('_HZEXEC_') or die();
 
-$this->css('formsAdminResponsesList');
+$this->css('formsAdminItemsList');
 
-$checkboxesName = 'responses_ids[]';
+$checkboxesName = 'items_ids[]';
 $columns = [
 	'id' => 'ID',
 	'form' => 'Form',
@@ -31,7 +31,7 @@ $sortingAction = $this->sortingAction;
 $sortingCriteria = $this->sortingCriteria;
 ?>
 
-<table id="response-list">
+<table id="item-list">
 	<thead>
 		<tr>
 
@@ -54,7 +54,6 @@ $sortingCriteria = $this->sortingCriteria;
 		<?php
 			foreach ($responses as $response):
 				$this->view('_response_item')
-					->set('checkboxName', $checkboxesName)
 					->set('columns', $columns)
 					->set('response', $response)
 					->set('selectable', $responsesSelectable)
