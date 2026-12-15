@@ -1,0 +1,13 @@
+@import url('/core/plugins/groups/files/assets/css/files.css');
+
+.group_files .files-wrap {
+    height: unset;
+}
+
+.action-addfolder {
+    width: unset;
+}
+
+.action-addfolder:before {
+    margin-right: 0.3em;
+}
