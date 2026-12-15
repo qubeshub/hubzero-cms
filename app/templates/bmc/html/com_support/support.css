@@ -1,4 +1,4 @@
-@import url("/app/components/com_support/site/assets/css/support.css");
+@import url("/core/components/com_support/site/assets/css/support.css");
 .support-wrapper {
   display: flex;
   flex-wrap: wrap;
@@ -64,4 +64,8 @@
 }
 .ticket-section h3 {
   text-align: center;
+}
+
+.entry-title a::after {
+  display: none;
 }/*# sourceMappingURL=support.css.map */

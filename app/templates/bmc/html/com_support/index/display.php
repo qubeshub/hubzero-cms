@@ -14,7 +14,8 @@ $archive = new \Components\Kb\Models\Archive;
 
 $this->css('introduction.css', 'system')
 	->css()
-    ->js();
+	->js()
+	->js('accordion.js');
 ?>
 
 <header id="content-header">

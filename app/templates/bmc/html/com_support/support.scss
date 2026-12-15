@@ -1,21 +1,21 @@
 @use '../../css/pages/variables.scss' as v;
 @use '../../css/pages/mixins.scss' as m;
 
-@import url("/app/components/com_support/site/assets/css/support.css");
+@import url("/core/components/com_support/site/assets/css/support.css");
 
 .support-wrapper {
+    @include m.flexbox(wrap);
     @include m.respond-at(53.75em) {
         @include m.flexbox;
     }
-    @include m.flexbox(wrap);
 }
 
 .kb-section {
+    margin-right: 2.5em;
+    width: 100%;
     @include m.respond-at(53.75em) {
         width: 75%;
     }
-    margin-right: 2.5em;
-    width: 100%;
 }
 
 .ui-accordion-header {
@@ -52,14 +52,19 @@
 }
 
 .ticket-section {
+    margin-top: 2em;
+    width: 100%;
     @include m.respond-at(53.75em) {
         margin-top: 0;
         width: 25%;
     }
-    margin-top: 2em;
-    width: 100%;
 
     h3 {
         text-align: center;
     }
+}
+
+// Carried over from the removed com_support app override
+.entry-title a::after {
+    display: none;
 }
