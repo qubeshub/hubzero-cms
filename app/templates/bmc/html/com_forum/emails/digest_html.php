@@ -167,10 +167,18 @@ $preheader .= ') | ';
 										<table width="100%" cellpadding="0" cellspacing="0" border="0">
 											<tr>
 												<th width="50px" style="text-align: left;" align="left" valign="left">
-													<img width="50" src="<?php echo Request::root() . '/members/' . $post->created_by . '/Image:thumb.png'; ?>" alt="Post author"/>
+													<?php if (!$post->get('anonymous')) { ?>
+														<img width="50" src="<?php echo Request::root() . '/members/' . $post->created_by . '/Image:thumb.png'; ?>" alt="Post author"/>
+													<?php } else { ?>
+														<img width="50" src="<?php echo rtrim(Request::root(), '/') . '/core/components/com_members/site/assets/img/profile_thumb.gif'; ?>" alt="<?php echo Lang::txt('JANONYMOUS'); ?>"/>
+													<?php } ?>
 												</th>
 												<th style="text-align: left; padding-left: 10px;" align="left" valign="top">
-													<strong><a href="<?php echo Request::root() . 'members/' . $post->created_by; ?>"><?php echo (!$post->get('anonymous')) ? $post->creator->get('name') : Lang::txt('JANONYMOUS'); ?></a></strong>
+													<?php if (!$post->get('anonymous')) { ?>
+														<strong><a href="<?php echo Request::root() . 'members/' . $post->created_by; ?>"><?php echo $this->escape($post->creator->get('name')); ?></a></strong>
+													<?php } else { ?>
+														<strong><?php echo Lang::txt('JANONYMOUS'); ?></strong>
+													<?php } ?>
 												</th>
 												<th style="text-align: right; color: #666; font-size: 0.9em;"" align="right" valign="top">
 													<?php echo Lang::txt('PLG_GROUPS_FORUM_CREATED', $post->created('time'), $post->created('date')); ?>
