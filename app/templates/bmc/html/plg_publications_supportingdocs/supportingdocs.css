@@ -1,0 +1,10 @@
+/**
+ * Publication supporting docs plugin styles for the bmc template.
+ *
+ * Loads core's plugin stylesheet and layers the QUBESHub changes on top.
+ */
+@import url('/core/plugins/publications/supportingdocs/assets/css/supportingdocs.css');
+
+.supportingdocs .extras {
+	margin-left: 1em;
+}
