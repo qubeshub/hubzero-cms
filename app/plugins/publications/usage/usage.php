@@ -55,7 +55,6 @@ class plgPublicationsUsage extends \Hubzero\Plugin\Plugin
 	 */
 	public function onPublication($publication, $option, $areas, $rtrn='all', $version = 'default', $extended = true)
 	{
-		$no_html  = Request::getInt('no_html', 0);   // No-html display?
 		$arr = array(
 			'name'    => 'usage',
 			'html'    => '',
@@ -118,17 +117,7 @@ class plgPublicationsUsage extends \Hubzero\Plugin\Plugin
 		$views = $usageHelper->totalViews();
 		$downloads = $usageHelper->totalDownloads();
 
-		// Calculate for chart views
-		$current = new stdClass;
-		$current->page_views = 0;
-		$current->primary_accesses = 0;
-		$current->year  = substr(date("Y"), 2);
-		$current->month = date("m");
-		$views_array = array();
-		$downloads_array = array();
-		$viewshighest = 0;
-		$downhighest = 0;
-
+		// Monthly data for the charts (rendered client-side by usage.js)
 		$database->setQuery(
 			"SELECT *
 			FROM `#__publication_logs`
@@ -137,32 +126,32 @@ class plgPublicationsUsage extends \Hubzero\Plugin\Plugin
 		);
 
 		$results = $database->loadObjectList();
+
+		$chart = array(
+			'views' => array(
+				'color' => '#666666',
+				'label' => Lang::txt('PLG_PUBLICATIONS_USAGE_VIEWS'),
+				'data'  => array()
+			),
+			'downloads' => array(
+				'color' => '#666666',
+				'label' => Lang::txt('PLG_PUBLICATIONS_USAGE_DOWNLOADS'),
+				'data'  => array()
+			)
+		);
+
 		if ($results)
 		{
 			foreach ($results as $result)
 			{
-				$views_array[]     = "[new Date('20" . $result->year . '-' . \Hubzero\Utility\Str::pad($result->month, 2) . "-01')," . $result->page_views . "]";
-				$viewshighest = $result->page_views > $viewshighest ? $result->page_views : $viewshighest;
-				$downloads_array[] = "[new Date('20" . $result->year . '-' . \Hubzero\Utility\Str::pad($result->month, 2) . "-01')," . $result->primary_accesses . "]";
-				$downhighest = $result->primary_accesses > $downhighest ? $result->primary_accesses : $downhighest;
+				// Flot time axes expect UTC timestamps in milliseconds; `year` is stored as two digits
+				$timestamp = gmmktime(0, 0, 0, (int) $result->month, 1, 2000 + (int) $result->year) * 1000;
+
+				$chart['views']['data'][] = array($timestamp, (int) $result->page_views);
+				// Match totalDownloads(): primary + supporting document accesses
+				$chart['downloads']['data'][] = array($timestamp, (int) $result->primary_accesses + (int) $result->support_accesses);
 			}
-
-			$current = end($results);
 		}
-		$current->datetime = $current->year . '-' . \Hubzero\Utility\Str::pad($current->month, 2) . '-01 00:00:00';
-
-		$dataset_views = Array(
-			'color' => "#666666",
-			'label' => Lang::txt('PLG_PUBLICATIONS_USAGE_VIEWS_EXPLANATION'),
-			'data' => Array(implode(',', $views_array)) 
-			);
-		$dataset_downloads = Array(
-			'color' => "#666666",
-			'label' => Lang::txt('PLG_PUBLICATIONS_USAGE_DOWNLOADS_EXPLANATION'),
-			'data' => Array(implode(',', $downloads_array))
-		);
-		$chart_views = (count($views_array) - 1);
-		$chart_downloads = (count($downloads_array) - 1);
 
 		// Are we returning HTML?
 		if ($rtrn == 'all' || $rtrn == 'html')
@@ -178,27 +167,11 @@ class plgPublicationsUsage extends \Hubzero\Plugin\Plugin
 				->set('totalViews', $views)
 				->set('totalDownloads', $downloads)
 				->set('results', $results)
+				->set('chart', $chart)
 				->setErrors($this->getErrors());
 
 			// Return the output
 			$arr['html'] = $view->loadTemplate();
-
-			// Send calculations to usage.js
-			if ($no_html) {
-				$response = Array(
-					'views' => $views_array,
-					'dataset_views' => $dataset_views,
-					'downloads' => $downloads_array,
-					'dataset_downloads' => $dataset_downloads,
-					'chart_views' => $chart_views,
-					'chart_downloads' => $chart_downloads
-				);
-
-				// Ugly brute force method of cleaning output
-				ob_clean();
-				echo json_encode($response);
-				exit();
-			}
 		}
 
 		$view = $this->view('default', 'metadata')

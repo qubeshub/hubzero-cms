@@ -1,178 +1,118 @@
-String.prototype.nohtml = function () {
-	return this + (this.indexOf('?') == -1 ? '?' : '&') + 'no_html=1';
-};
+/**
+ * Publication usage charts
+ *
+ * Chart data is embedded by the plugin view in the `data-chart` attribute of
+ * #usage-form. This script may run on a full page load or be re-run via
+ * $.getScript() each time the usage tab is loaded by ajax, so event handlers
+ * are namespaced and replaced rather than stacked.
+ */
+jQuery(document).ready(function () {
+	var $ = window.jq || jQuery;
 
-$(document).ready(function () {
-    var $ = jq,
-        chart,
-        month_short = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    
-    function updateCharts(event, pos, item) {
-        if (!item) {
-            return;
-        }
+	var $form = $('#usage-form');
+	if (!$form.length || !$.plot) {
+		return;
+	}
 
-        var mm   = item.series.data[item.dataIndex][0].getMonth()+1; // January is 0!
-        var yyyy = item.series.data[item.dataIndex][0].getFullYear();
-        // Prepend 0s
-        if (mm < 10) {
-            mm = '0' + mm
-        }
+	var chart;
+	try {
+		chart = JSON.parse($form.attr('data-chart') || 'null');
+	} catch (e) {
+		chart = null;
+	}
+	if (!chart || !chart.views || !chart.views.data.length) {
+		return;
+	}
 
-        if (chart_views) {
-            chart_views.unhighlight();
-            chart_views.highlight(0, item.dataIndex);
-        }
-        if (chart_downloads) {
-            chart_downloads.unhighlight();
-            chart_downloads.highlight(0, item.dataIndex);
-        }
-    };
-    
-    const url = $('#usage-form').attr('action') + '/' + $('#usage-form').attr('version')
+	var plots = {};
 
-    //Bind resize event to window object and invoke resize immediately on load
-    $(window).on('resize', function () {
-        $.ajax({
-            method: 'GET',
-            url: url.nohtml(),
-            dataType: 'json',
-            success: function (response, status, xhr) {
+	var options = {
+		series: {
+			lines: {
+				show: true,
+				fill: false
+			},
+			points: { show: false },
+			shadowSize: 0
+		},
+		grid: {
+			color: 'rgba(0, 0, 0, 0.6)',
+			borderWidth: 1,
+			borderColor: 'transparent',
+			hoverable: true,
+			clickable: true
+		},
+		tooltip: true,
+		tooltipOpts: {
+			content: "%y %s in %x",
+			shifts: {
+				x: -60,
+				y: 25
+			},
+			defaultTheme: false
+		},
+		legend: {
+			show: false
+		},
+		xaxis: {
+			mode: "time",
+			tickDecimals: 0,
+			tickFormatter: function (val, axis) {
+				var d = new Date(val);
+				return (d.getUTCMonth() + 1) + "/" + d.getUTCFullYear().toString().substr(2, 2);
+			}
+		},
+		yaxis: {
+			min: 0,
+			tickFormatter: function (val, axis) {
+				if (val > 1000) {
+					val = (val / 1000) + ' K';
+				}
+				return val;
+			}
+		}
+	};
 
-                var views = $('#chart-views');
-                views.bind("plotclick", function (event, pos, item) {
-                    return updateCharts(event, pos, item);
-                });
+	// Highlight the same month on every chart
+	function highlightAll(index) {
+		$.each(plots, function (key, plot) {
+			plot.unhighlight();
+			plot.highlight(0, index);
+		});
+	}
 
-                let views_array = response.views.splice(0, response.views.length)
-                let views_split = []
-                let dataset_views = [{
-                    color: response.dataset_views.color,
-                    data: views_split,
-                    label: response.dataset_views.label
-                }]
+	function draw() {
+		$.each(['views', 'downloads'], function (i, key) {
+			var $el = $('#chart-' + key);
 
-                for (i = 0; i < views_array.length; i++) {
-                    views_split.push(eval(views_array[i]))
-                }
+			// Flot throws on zero-sized (hidden) placeholders
+			if (!$el.length || !chart[key] || !$el.width() || !$el.height()) {
+				return;
+			}
 
-                var chart_views = $.plot(views, dataset_views, {
-                    series: {
-                        lines: {
-                            show: true,
-                            fill: false
-                        },
-                        points: { show: false },
-                        shadowSize: 0
-                    },
-                    grid: {
-                        color: 'rgba(0, 0, 0, 0.6)',
-                        borderWidth: 1,
-                        borderColor: 'transparent',
-                        hoverable: true,
-                        clickable: true
-                    },
-                    tooltip: true,
-                    tooltipOpts: {
-                        content: "%y %s in %x",
-                        shifts: {
-                            x: -60,
-                            y: 25
-                        },
-                        defaultTheme: false
-                    },
-                    legend: {
-                        show: false
-                    },
-                    xaxis: {
-                        mode: "time",
-                        tickDecimals: 0,
-                        tickFormatter: function (val, axis) {
-                            var d = new Date(val);
-                            return (d.getUTCMonth() + 1) + "/" + d.getUTCFullYear().toString().substr(2, 2);
-                        }
-                    },
-                    yaxis: {
-                        min: 0,
-                        tickFormatter: function (val, axis) {
-                            if (val > 1000) {
-                                val = (val / 1000) + ' K';
-                            }
-                            return val;
-                        }
-                    }
-                });
-                chart_views.highlight(0, response.chart_views - 1);
+			plots[key] = $.plot($el, [chart[key]], options);
+		});
 
+		highlightAll(chart.views.data.length - 1);
+	}
 
-                var downloads = $('#chart-downloads');
-                downloads.bind("plotclick", function (event, pos, item) {
-                    return updateCharts(event, pos, item);
-                });
+	$('#chart-views, #chart-downloads')
+		.off('plotclick.pubusage')
+		.on('plotclick.pubusage', function (event, pos, item) {
+			if (item) {
+				highlightAll(item.dataIndex);
+			}
+		});
 
-                let downloads_array = response.downloads.splice(0, response.downloads.length)
-                let downloads_split = []
-                let dataset_downloads = [{
-                    color: response.dataset_downloads.color,
-                    data: downloads_split,
-                    label: response.dataset_downloads.label
-                }]
-                
-                for (i = 0; i < downloads_array.length; i++) {
-                    downloads_split.push(eval(downloads_array[i]))
-                }
+	// Redraw on resize (debounced); handles the chart resizing that
+	// jquery.flot.resize would otherwise do
+	var timer;
+	$(window)
+		.off('resize.pubusage')
+		.on('resize.pubusage', function () {
+			clearTimeout(timer);
+			timer = setTimeout(draw, 150);
+		});
 
-                var chart_downloads = $.plot(downloads, dataset_downloads, {
-                    series: {
-                        lines: {
-                            show: true,
-                            fill: false
-                        },
-                        points: { show: false },
-                        shadowSize: 0
-                    },
-                    grid: {
-                        color: 'rgba(0, 0, 0, 0.6)',
-                        borderWidth: 1,
-                        borderColor: 'transparent',
-                        hoverable: true,
-                        clickable: true
-                    },
-                    tooltip: true,
-                    tooltipOpts: {
-                        content: "%y %s in %x",
-                        shifts: {
-                            x: -60,
-                            y: 25
-                        },
-                        defaultTheme: false
-                    },
-                    legend: {
-                        show: false
-                    },
-                    xaxis: {
-                        mode: "time",
-                        tickDecimals: 0,
-                        tickFormatter: function (val, axis) {
-                            var d = new Date(val);
-                            return (d.getUTCMonth() + 1) + "/" + d.getUTCFullYear().toString().substr(2, 2);
-                        }
-                    },
-                    yaxis: {
-                        min: 0,
-                        tickFormatter: function (val, axis) {
-                            if (val > 1000) {
-                                val = (val / 1000) + ' K';
-                            }
-                            return val;
-                        }
-                    }
-                });
-                chart_downloads.highlight(0, response.chart_downloads - 1);
-            },
-            error: function (xhr, status, error) {
-                
-            }
-        })
-    }).resize();
-})
+	draw();
+});
