@@ -4,9 +4,12 @@
  * @license    http://opensource.org/licenses/MIT MIT
  */
 
-Survey.setLicenseKey(
-    "MzA5MjA0MTQtMmFjNi00NmYxLWFlMGEtOTQ2ODlhNDVkOWMxOzE9MjAyNS0xMi0yMiwyPTIwMjUtMTItMjIsND0yMDI1LTEyLTIy"
-);
+// License key is set in the com_forms component options and written to a
+// <meta> tag by site/forms.php
+var surveyjsLicenseMeta = document.querySelector('meta[name="surveyjs-license-key"]');
+if (surveyjsLicenseMeta && surveyjsLicenseMeta.content) {
+    Survey.setLicenseKey(surveyjsLicenseMeta.content);
+}
 
 // We want file uploads to server only and not base64 in json
 // https://surveyjs.answerdesk.io/ticket/details/t4012/hide-property-in-file-question

@@ -9,8 +9,17 @@ namespace Components\Forms\Site;
 
 use Hubzero\Utility\Arr;
 use Request;
+use Document;
 
 $componentPath = Component::path('com_forms');
+
+// Expose the SurveyJS license key to formSetup.js. Meta tags are written
+// before script tags in <head>, so the key is readable when it runs.
+$surveyjsLicenseKey = trim((string) Component::params('com_forms')->get('surveyjs_license_key', ''));
+if ($surveyjsLicenseKey !== '')
+{
+	Document::setMetaData('surveyjs-license-key', $surveyjsLicenseKey);
+}
 $defaultControllerName = 'forms';
 $controllerName = Request::getCmd('controller', $defaultControllerName);
 $controllerNameMap = [

@@ -9,6 +9,22 @@
 <config>
 
 	<fieldset
+		name="surveyjs"
+		label="COM_FORMS_CONFIG_SURVEYJS_LABEL"
+		description="COM_FORMS_CONFIG_SURVEYJS_DESC"
+	>
+
+		<field
+			name="surveyjs_license_key"
+			type="text"
+			default=""
+			size="80"
+			label="COM_FORMS_CONFIG_SURVEYJS_LICENSE_KEY_LABEL"
+			description="COM_FORMS_CONFIG_SURVEYJS_LICENSE_KEY_DESC" />
+
+	</fieldset>
+
+	<fieldset
 		name="permissions"
 		label="JCONFIG_PERMISSIONS_LABEL"
 		description="JCONFIG_PERMISSIONS_DESC"
