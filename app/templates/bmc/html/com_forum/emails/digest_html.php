@@ -211,7 +211,7 @@ $preheader .= ') | ';
 										<table width="100%" cellpadding="0" cellspacing="0" border="0">
 											<tr>
 												<td style="text-align: right;">
-													<a href="<?php echo $comment_link; ?>" style="display: inline-block; padding: 6px 12px; color: white; background-color: #597F2F; text-decoration: none; border-radius: 5px; border: 1px solid #597F2F;">
+													<a href="<?php echo $comment_link; ?>" style="display: inline-block; padding: 6px 12px; color: white; background-color: #4A6E24; text-decoration: none; border-radius: 5px; border: 1px solid #4A6E24;">
 														View post on <?php echo Config::get('sitename'); ?>
 													</a>
 												</td>

@@ -29,7 +29,7 @@ a,
 a:active,
 a:visited {
   text-decoration: none;
-  color: #597F2F;
+  color: #4A6E24;
 }
 p {
   margin: 1em 0;
@@ -319,7 +319,33 @@ ul li {
   font-family: 'Roboto';
   font-weight: 300;
 }
-.group-dash button {
+.group-dash .links button {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #fff;
+  line-height: 1.4em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.group-dash .links button:hover {
+  color: #8c8c8c;
+}
+.group-dash .links button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.group-dash .links button span {
+  text-transform: none;
+  font-weight: 300;
+  display: block;
+  color: #b3b3b3;
+}
+.group-dash button.close {
   display: block;
   position: absolute;
   overflow: hidden;
@@ -336,11 +362,11 @@ ul li {
   top: 20px;
   right: 20px;
 }
-.group-dash button :focus {
+.group-dash button.close :focus {
   outline: none;
 }
-.group-dash button:before,
-.group-dash button:after {
+.group-dash button.close:before,
+.group-dash button.close:after {
   position: absolute;
   display: block;
   top: 40px / 2;
@@ -354,25 +380,25 @@ ul li {
   -webkit-transition: all linear 0.1s;
   transition: all linear 0.1s;
 }
-.group-dash button:before {
+.group-dash button.close:before {
   -webkit-transform: rotate(45deg);
   -moz-transform: rotate(45deg);
   -ms-transform: rotate(45deg);
   -o-transform: rotate(45deg);
 }
-.group-dash button:after {
+.group-dash button.close:after {
   -webkit-transform: rotate(-45deg);
   -moz-transform: rotate(-45deg);
   -ms-transform: rotate(-45deg);
   -o-transform: rotate(-45deg);
 }
-.group-dash button:hover:before {
+.group-dash button.close:hover:before {
   -webkit-transform: rotate(0deg);
   -moz-transform: rotate(0deg);
   -ms-transform: rotate(0deg);
   -o-transform: rotate(0deg);
 }
-.group-dash button:hover:after {
+.group-dash button.close:hover:after {
   -webkit-transform: rotate(0deg);
   -moz-transform: rotate(0deg);
   -ms-transform: rotate(0deg);

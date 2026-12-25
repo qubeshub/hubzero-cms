@@ -164,7 +164,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #4A6E24;
 }
 
 .module-feature .billboard-header a:hover,
@@ -307,7 +307,7 @@
 }
 
 .page-body .content .search input[type='submit'] {
-  background-color: #597f2f;
+  background-color: #4A6E24;
   color: #fff;
 }
 
@@ -336,8 +336,8 @@
 
 .one .fmn-intro .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -487,8 +487,8 @@
 
 .one .ambassador .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -632,7 +632,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #4A6E24;
 }
 
 .two .module-workshops .billboard .billboard-header a:hover {
@@ -823,7 +823,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #4A6E24;
 }
 
 .five .module-sites .group .group-description a:hover {
@@ -840,8 +840,8 @@
 
 .c-six .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;

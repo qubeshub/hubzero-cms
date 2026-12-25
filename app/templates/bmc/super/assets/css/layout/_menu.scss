@@ -5,7 +5,7 @@
 // Colors
 $matterhorn: #2b2b2b;
 $mine-shaft: #393c3d;
-$sap-green: #597f2f;
+$sap-green: #4A6E24; // keep in sync with LESS @colorLink (less/_vars/_colors.less)
 $android-green: #8cc540;
 $forest-green: #248232;
 $midnight: #222b37;
@@ -19,7 +19,7 @@ $white: #fff;
 
 /* Menu */
 .super-group-menu-wrap {
-	background: #597f2f;
+	background: $sap-green;
 	box-shadow: 0 2px 3px rgba(0, 0, 0, .4);
 	font-size: 1.19em;
 	height: 41px;

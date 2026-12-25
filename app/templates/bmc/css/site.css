@@ -21,9 +21,9 @@ button {
   line-height: 1.61803399em;
   padding: 0.4045085em 1em;
   border: none;
-  background: #597f2f;
+  background: #4A6E24;
   color: #fff;
-  border: 1px solid #597f2f;
+  border: 1px solid #4A6E24;
   -webkit-border-radius: 0.25em;
   -moz-border-radius: 0.25em;
   -ms-border-radius: 0.25em;
@@ -39,6 +39,41 @@ input[type="submit"]:hover,
 button:hover {
   background: #008099;
   border-color: #008099;
+}
+
+/* Action buttons (<button form="hz-post-action">) stand in for links: undo
+   the generic button look above so they read as text, as core's
+   core/assets/css/actions.css intends. That sheet loads before this one, so
+   its rules lose to "button" above; they are repeated here. The hover rule
+   uses :hover (not :where(:hover)) to outrank "button:hover". A button with
+   .btn keeps the button look. */
+button:where([form="hz-post-action"]:not(.btn)) {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background: none;
+	font: inherit;
+	line-height: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-align: inherit;
+	vertical-align: baseline;
+	color: inherit;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: none;
+}
+button:where([form="hz-post-action"]:not(.btn)):hover {
+	background: none;
+	text-decoration: underline;
+}
+button:where([form="hz-post-action"]:not(.btn)):where(:focus-visible) {
+	outline: thin dotted;
+	outline: 5px auto -webkit-focus-ring-color;
+	outline-offset: -2px;
 }
 .mobile-panel.show.menu .subpanel.search .label,
 .mobile-panel .subpanel.search .label {

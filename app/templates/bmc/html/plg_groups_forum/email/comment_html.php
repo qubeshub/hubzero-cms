@@ -169,7 +169,7 @@ $preheader = (!$this->post->get('anonymous') ? $this->escape($this->post->creato
 			</tr>
 			<tr>
                 <td colspan="2" align="center" style="padding-top:10px;">
-					<a href="<?php echo $comment_link; ?>" style="display: inline-block; padding: 12px 24px; color: white; background-color: #597F2F; text-decoration: none; border-radius: 5px; border: 1px solid #597F2F;">
+					<a href="<?php echo $comment_link; ?>" style="display: inline-block; padding: 12px 24px; color: white; background-color: #4A6E24; text-decoration: none; border-radius: 5px; border: 1px solid #4A6E24;">
 						View post on <?php echo Config::get('sitename'); ?>
 					</a>
                 </td>

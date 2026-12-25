@@ -149,7 +149,7 @@
 
 /* Menu */
 .super-group-menu-wrap {
-  background: #597f2f;
+  background: #4A6E24;
   box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
   font-size: 1.19em;
   height: 41px;
@@ -252,7 +252,7 @@
   max-height: 60rem;
 }
 .super-group-menu ul ul {
-  background: #597f2f;
+  background: #4A6E24;
   display: none;
   max-height: 0;
   position: absolute;
@@ -359,7 +359,7 @@
   position: relative;
 }
 .menuExpand .visible-links ul {
-  background-color: #3f5a21;
+  background-color: #304817;
 }
 .menuExpand .visible-links ul ul {
   top: 0 !important;

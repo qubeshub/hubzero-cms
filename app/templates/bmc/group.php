@@ -213,19 +213,19 @@ if ($welcomeMessage) : ?>
 						<ul class="links cf">
 							<?php if ($isInvitee && $membership_control == 1) : ?>
 								<li>
-									<a class="accept" href="<?php echo Route::url('index.php?option=com_groups&cn='.$group->get('cn').'&task=accept'); ?>">
+									<button type="submit" form="hz-post-action" formaction="<?php echo Route::url('index.php?option=com_groups&cn='.$group->get('cn').'&task=accept'); ?>" class="accept">
 										<?php echo Lang::txt('TPL_SYSTEM_GROUP_ACCEPT'); ?>
 										<span><?php echo Lang::txt('TPL_SYSTEM_GROUP_ACCEPT_DESC'); ?></span>
-									</a>
+									</button>
 								</li>
 							<?php endif; ?>
 
 							<?php if ($isPending && $membership_control == 1) : ?>
 								<li>
-									<a class="cancel-request" href="<?php echo Route::url('index.php?option=com_groups&cn='.$group->get('cn').'&task=cancel'); ?>">
+									<button type="submit" form="hz-post-action" formaction="<?php echo Route::url('index.php?option=com_groups&cn='.$group->get('cn').'&task=cancel'); ?>" class="cancel-request">
 										<?php echo Lang::txt('TPL_SYSTEM_GROUP_CANCEL_REQUEST'); ?>
 										<span><?php echo Lang::txt('TPL_SYSTEM_GROUP_CANCEL_REQUEST_DESC'); ?></span>
-									</a>
+									</button>
 								</li>
 							<?php endif; ?>
 
@@ -258,10 +258,10 @@ if ($welcomeMessage) : ?>
 
 							<?php if (($isMember || ($isManager && count($group->get('managers')) > 1)) && $membership_control == 1) : ?>
 								<li>
-									<a class="cancel" href="<?php echo Route::url('index.php?option=com_groups&cn='.$group->get('cn').'&task=cancel'); ?>">
+									<button type="submit" form="hz-post-action" formaction="<?php echo Route::url('index.php?option=com_groups&cn='.$group->get('cn').'&task=cancel'); ?>" class="cancel">
 										<?php echo Lang::txt('TPL_SYSTEM_GROUP_CANCEL'); ?>
 										<span><?php echo Lang::txt('TPL_SYSTEM_GROUP_CANCEL_DESC'); ?></span>
-									</a>
+									</button>
 								</li>
 							<?php endif; ?>
 

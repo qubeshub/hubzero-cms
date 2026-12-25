@@ -128,7 +128,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #4A6E24;
 }
 
 .feature .resource .resource-title a:hover {
@@ -159,8 +159,8 @@
 
 .resources .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -229,8 +229,8 @@
 
 .resource-oer .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -362,7 +362,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #4A6E24;
 }
 
 .resource-fmn .resource .resource-title a:hover, .resource-partner .resource .resource-title a:hover {
@@ -475,7 +475,7 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #597f2f;
+  color: #4A6E24;
 }
 
 .newsletter .newsletter-title a:hover {
@@ -490,8 +490,8 @@
 
 .browse .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -578,8 +578,8 @@
 
 .two .collections .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -650,8 +650,8 @@
 
 .three .software .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;

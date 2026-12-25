@@ -40,7 +40,7 @@
             </svg>
             <h2>Latest Tweet <span><a href="https://twitter.com/BioQUESTed" target="_blank" rel="noopener">@BioQUESTed</a></span></h2>
 
-            <a class="twitter-timeline" data-theme="light" data-link-color="#597F2F" data-chrome="noheader nofooter" data-tweet-limit="1" href="https://twitter.com/BioQUESTed?ref_src=twsrc%5Etfw">Tweets by BioQUESTed</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+            <a class="twitter-timeline" data-theme="light" data-link-color="#4A6E24" data-chrome="noheader nofooter" data-tweet-limit="1" href="https://twitter.com/BioQUESTed?ref_src=twsrc%5Etfw">Tweets by BioQUESTed</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
             <a href="/news" class="link">Visit News &amp; Activities</a>
 

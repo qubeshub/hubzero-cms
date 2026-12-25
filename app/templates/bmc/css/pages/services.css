@@ -170,8 +170,8 @@
 
 .one .community .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -291,8 +291,8 @@
 
 .two .link, .three .link, .four .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
@@ -434,8 +434,8 @@
 
 .five .contact-qubes .link {
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px #597f2f;
-  color: #597f2f;
+  box-shadow: inset 0 0 0 1px #4A6E24;
+  color: #4A6E24;
   padding: .25em .75em;
   position: relative;
   text-transform: capitalize;
