@@ -1,5 +1,5 @@
-@use '../../css/pages/variables.scss' as v;
-@use '../../css/pages/mixins.scss' as m;
+@use '../../../../../templates/bmc/css/pages/variables' as v;
+@use '../../../../../templates/bmc/css/pages/mixins' as m;
 
 .wrapper {
   display: grid;
@@ -42,6 +42,7 @@
   .title {
     grid-column: 1 / span 4;
     padding: 1em 1em 0 1em;
+    background: v.$white; /* explicit so axe contrast eval doesn't punt on overlap */
     @include m.respond-at(60.25em) {
       grid-column: 2 / span 1;
       padding: 0 1em;
@@ -462,4 +463,14 @@ a.instructor-access {
 	width: 100%;
 	margin: 1em 0em;
 	background: #7f2f31;
+}
+
+/* WCAG contrast overrides for usage page */
+.tags h4,
+.alignments h4,
+.usage-stats h4 {
+  color: #595959 !important;
+}
+.rankinfo tfoot td {
+  color: #595959 !important;
 }
