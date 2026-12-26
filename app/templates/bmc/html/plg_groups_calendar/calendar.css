@@ -6,3 +6,10 @@
 	font-size: 70px;
 	line-height: 100px;
 }
+
+/* WCAG AA contrast: fullcalendar fades the previous/next month's day numbers to 30% opacity */
+.fc .fc-day-number.fc-other-month {
+	color: #767676;
+	opacity: 1;
+	filter: none;
+}
