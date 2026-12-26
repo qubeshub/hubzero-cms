@@ -22,3 +22,16 @@
 	padding: 0.5em 1em;
 	text-align: center;
 }
+
+/* WCAG AA contrast: core's #777 role text and #F17 manager badge fall short of 4.5:1 */
+.entries .roles {
+	color: #595959;
+}
+.entries .roles .roles-list a {
+	color: #595959;
+	border-bottom-color: #595959;
+}
+.entries .manager .status,
+.group_members .groups tbody .manager .status {
+	background-color: #cc0055;
+}
