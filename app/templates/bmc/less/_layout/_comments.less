@@ -48,7 +48,9 @@ ol.comments {
 		color: @white;
 		font-size: 90%;
 
-		a {
+		// Delete is a <button form="hz-post-action">; the rest are still links
+		a,
+		button {
 			margin-right: 1em;
 			color: @commentOptionColor;
 			border: none;
@@ -58,26 +60,42 @@ ol.comments {
 			}
 		}
 
-		&:hover a {
+		// Match the template's link text so buttons don't look lighter than links
+		button {
+			font-family: @fontGeometric;
+			text-rendering: optimizeLegibility;
+			transition: all ease .2s;
+
+			&:hover {
+				text-decoration: none;
+			}
+		}
+
+		&:hover a,
+		&:hover button {
 			color: @commentOptionHoverColor;
 		}
 		a.active,
-		a:hover {
+		a:hover,
+		button:hover {
 			color: @commentOptionColorHover;
 		}
 		a.abuse:hover,
-		a.delete:hover {
+		a.delete:hover,
+		button.delete:hover {
 			color: @commentOptionDangerColor;
 		}
 		a.active:before {
 			content: "\2716";
 		}
 		a.edit,
-		a.delete {
+		a.delete,
+		button.delete {
 			float: right;
 		}
 	}
 	.comment-options a span,
+	.comment-options button span,
 	dl.comment-details {
 		display: none;
 	}

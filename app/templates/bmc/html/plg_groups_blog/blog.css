@@ -1,0 +1,36 @@
+@import url("/core/plugins/groups/blog/assets/css/blog.css");
+
+/* WCAG 2.1 AA contrast overrides */
+.blog-entries dl.entry-meta {
+	color: #767676;
+}
+.blog-entries li dl.entry-meta dt a.comment-counter:link,
+.blog-entries li dl.entry-meta dt a.comment-counter:visited,
+.blog-entries li dl.entry-meta dt a.comment-counter:active {
+	color: #595959 !important;
+}
+div.entry dl.entry-meta {
+	color: #595959;
+}
+/* Color the icon itself: plg_groups_announcements loads after this file, makes
+   the link text transparent and sets a:before to #aaa */
+dl.entry-meta dd.entry-options a.edit:before,
+dl.entry-meta dd.entry-options a.delete:before,
+dl.entry-meta dd.entry-options button.delete:before {
+	color: #595959;
+}
+dl.entry-meta dd.entry-options a.edit:hover:before,
+dl.entry-meta dd.entry-options a.delete:hover:before,
+dl.entry-meta dd.entry-options button.delete:hover:before {
+	color: #111;
+}
+.entry-title span.state {
+	color: #767676;
+}
+.sidenote {
+	color: #595959;
+}
+.sidenote strong,
+.sidenote p {
+	color: #595959;
+}
