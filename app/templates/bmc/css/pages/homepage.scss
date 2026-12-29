@@ -78,7 +78,7 @@
 }
 
 .green {
-  color: $color-accent;
+  color: $color-link;
 }
 
 .anchor-link-wrap {
@@ -546,6 +546,8 @@
     .resource-tag,
     .partner-tag,
     .group-tag,
+    .blog-tag,
+    .newsletter-tag,
     .fmn-tag {
       @include showcase-tag($color-accent2, $white);
     }

@@ -26,11 +26,11 @@
 }
 
 .oer:hover {
-  border-left: 4px solid #008099;
+  border-left: 4px solid #00758c;
 }
 
 .oer:hover hr {
-  background-color: #008099;
+  background-color: #00758c;
   width: 65%;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .oer:hover h4 a {
-  color: #008099;
+  color: #00758c;
 }
 
 .link-anchor {
@@ -87,11 +87,11 @@
 }
 
 .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .link:hover::before, .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;

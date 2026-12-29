@@ -37,8 +37,8 @@ button {
 }
 input[type="submit"]:hover,
 button:hover {
-  background: #007a92;
-  border-color: #007a92;
+  background: #00758c;
+  border-color: #00758c;
 }
 
 /* Action buttons (<button form="hz-post-action">) stand in for links: undo

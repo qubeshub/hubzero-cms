@@ -151,7 +151,7 @@
 }
 
 .green {
-  color: #8cc540;
+  color: #4A6E24;
 }
 
 .anchor-link-wrap {
@@ -429,11 +429,11 @@
 }
 
 .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .link:hover::before, .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   -webkit-transition: border-color 0s, width 0.25s, height 0.25s;
@@ -559,11 +559,11 @@
 }
 
 .resources .oer .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .resources .oer .link:hover::before, .resources .oer .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   -webkit-transition: border-color 0s, width 0.25s, height 0.25s;
@@ -680,7 +680,7 @@
 }
 
 .resources .module-left .resource .resource-title a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 @supports (display: grid) {
@@ -801,11 +801,11 @@
 }
 
 .software .left .link:hover, .software .network .right .link:hover, .network .software .right .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .software .left .link:hover::before, .software .network .right .link:hover::before, .network .software .right .link:hover::before, .software .left .link:hover::after, .software .network .right .link:hover::after, .network .software .right .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   -webkit-transition: border-color 0s, width 0.25s, height 0.25s;
@@ -1048,11 +1048,11 @@
 }
 
 .network .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .network .link:hover::before, .network .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   -webkit-transition: border-color 0s, width 0.25s, height 0.25s;
@@ -1186,11 +1186,11 @@
 }
 
 .community .left .button a:hover, .community .network .right .button a:hover, .network .community .right .button a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .community .left .button a:hover::before, .community .network .right .button a:hover::before, .network .community .right .button a:hover::before, .community .left .button a:hover::after, .community .network .right .button a:hover::after, .network .community .right .button a:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   -webkit-transition: border-color 0s, width 0.25s, height 0.25s;
@@ -1347,6 +1347,8 @@
 .community .module-right .resource-tag,
 .community .module-right .partner-tag,
 .community .module-right .group-tag,
+.community .module-right .blog-tag,
+.community .module-right .newsletter-tag,
 .community .module-right .fmn-tag {
   background-color: #248232;
   bottom: 5em;
@@ -1363,6 +1365,8 @@
 .community .module-right .resource-tag::before,
 .community .module-right .partner-tag::before,
 .community .module-right .group-tag::before,
+.community .module-right .blog-tag::before,
+.community .module-right .newsletter-tag::before,
 .community .module-right .fmn-tag::before {
   content: '';
   height: 0;
@@ -1379,6 +1383,8 @@
 .community .module-right .resource-tag span,
 .community .module-right .partner-tag span,
 .community .module-right .group-tag span,
+.community .module-right .blog-tag span,
+.community .module-right .newsletter-tag span,
 .community .module-right .fmn-tag span {
   color: #fff;
 }
@@ -1429,7 +1435,7 @@
 .community .module-right .blog-title a:hover,
 .community .module-right .newsletter-title a:hover,
 .community .module-right .fmn-title a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .community .module-right .blog {
@@ -1567,11 +1573,11 @@
 }
 
 .three .service .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .three .service .link:hover::before, .three .service .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   -webkit-transition: border-color 0s, width 0.25s, height 0.25s;

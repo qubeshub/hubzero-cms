@@ -90,11 +90,11 @@
 }
 
 .communities:hover {
-  border-left: 4px solid #008099;
+  border-left: 4px solid #00758c;
 }
 
 .communities:hover hr {
-  background-color: #008099;
+  background-color: #00758c;
   width: 65%;
 }
 
@@ -103,7 +103,7 @@
 }
 
 .communities:hover h4 a {
-  color: #008099;
+  color: #00758c;
 }
 
 .content-header {
@@ -173,7 +173,7 @@
 .module-feature .blog-title a:hover,
 .module-feature .newsletter-title a:hover,
 .module-feature .fmn-title a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .module-feature .billboard-tag,
@@ -367,11 +367,11 @@
 }
 
 .one .fmn-intro .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .one .fmn-intro .link:hover::before, .one .fmn-intro .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -519,11 +519,11 @@
 }
 
 .one .ambassador .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .one .ambassador .link:hover::before, .one .ambassador .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -636,7 +636,7 @@
 }
 
 .two .module-workshops .billboard .billboard-header a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .no-webp .three .horizonal,
@@ -827,7 +827,7 @@
 }
 
 .five .module-sites .group .group-description a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .c-six {
@@ -871,11 +871,11 @@
 }
 
 .c-six .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .c-six .link:hover::before, .c-six .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;

@@ -44,11 +44,11 @@
 }
 
 .resources:hover {
-  border-left: 4px solid #008099;
+  border-left: 4px solid #00758c;
 }
 
 .resources:hover hr {
-  background-color: #008099;
+  background-color: #00758c;
   width: 65%;
 }
 
@@ -57,7 +57,7 @@
 }
 
 .resources:hover h4 a {
-  color: #008099;
+  color: #00758c;
 }
 
 .feature .module-feature {
@@ -132,7 +132,7 @@
 }
 
 .feature .resource .resource-title a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .discover {
@@ -191,11 +191,11 @@
 }
 
 .resources .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .resources .link:hover::before, .resources .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -260,11 +260,11 @@
 }
 
 .resource-oer .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .resource-oer .link:hover::before, .resource-oer .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -366,7 +366,7 @@
 }
 
 .resource-fmn .resource .resource-title a:hover, .resource-partner .resource .resource-title a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .resource-fmn .fmn, .resource-partner .fmn, .resource-partner .partner {
@@ -479,7 +479,7 @@
 }
 
 .newsletter .newsletter-title a:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .browse {
@@ -522,11 +522,11 @@
 }
 
 .browse .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .browse .link:hover::before, .browse .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -610,11 +610,11 @@
 }
 
 .two .collections .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .two .collections .link:hover::before, .two .collections .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -682,11 +682,11 @@
 }
 
 .three .software .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 
 .three .software .link:hover::before, .three .software .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -752,5 +752,5 @@
 }
 
 .three .software-logos .logo-wrap:hover a {
-  color: #008099;
+  color: #00758c;
 }

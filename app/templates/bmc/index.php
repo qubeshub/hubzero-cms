@@ -12,7 +12,7 @@ $menu = App::get('menu');
 Html::behavior('framework', true);
 Html::behavior('modal');
 
-$this->addStylesheet($this->baseurl . '/templates/' . $this->template . '/css/site.css');
+$this->addStylesheet($this->baseurl . '/templates/' . $this->template . '/css/site.css?v=' . filemtime(__DIR__ . '/css/site.css'));
 $this->addScript($this->baseurl . '/templates/' . $this->template . '/js/vendor/hammer.js');
 $this->addScript($this->baseurl . '/templates/' . $this->template . '/js/hub.js?v=' . filemtime(__DIR__ . '/js/hub.js'));
 $this->addScript($this->baseurl . '/templates/' . $this->template . '/js/modernizr-custom.js?v=' . filemtime(__DIR__ . '/js/modernizr-custom.js'));

@@ -65,10 +65,10 @@ html {
   border-right-width: 1px;
 }
 .link:hover {
-  color: #008099;
+  color: #00758c;
 }
 .link:hover::before, .link:hover::after {
-  border-color: #008099;
+  border-color: #00758c;
   border-radius: 2px;
   height: 100%;
   transition: border-color 0s, width 0.25s, height 0.25s;
@@ -342,13 +342,13 @@ html {
   color: #4A6E24;
 }
 .header .aof-btn:hover {
-  background-color: #008099;
-  border: 1px solid #008099;
+  background-color: #00758c;
+  border: 1px solid #00758c;
   color: #fff;
 }
 .header .aof-btn.focus {
-  background-color: #008099;
-  border: 1px solid #008099;
+  background-color: #00758c;
+  border: 1px solid #00758c;
   color: #fff;
 }
 .header .aof-description-wrapper {
