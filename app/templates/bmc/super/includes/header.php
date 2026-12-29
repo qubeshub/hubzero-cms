@@ -41,7 +41,7 @@ if ($this->group->get('logo') == NULL) {
 		<h1 class="header-id">
 			<a href="<?php echo Route::url('index.php?option=com_groups&cn=' . $this->group->get('cn')); ?>" title="<?php echo $this->group->get('description'); ?> Home">
 				<?php if ($logo) : ?>
-					<img src="<?php echo $logo ?>" class="header-id-logo">
+					<img src="<?php echo $logo ?>" class="header-id-logo" alt="<?php echo htmlspecialchars((string) $this->group->get('description')); ?>">
 				<?php endif; ?>
 				<span><?php echo $this->group->get('description'); ?></span>
 			</a>

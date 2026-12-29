@@ -378,16 +378,16 @@ jQuery(document).ready(function(jq) {
 	// Make parent menu item as the first menu item in the submenu
 	$('.visible-links > li').each(function() {
 		if ($(this).children('ul').length) {
-			var $subMenu = $(this).find('ul'),
+			var $subMenu = $(this).children('ul'),
 					$parentLinkText = $(this).children('a').text();
 
 			$subMenu.prepend('<li></li>');
-			$(this).children('a').prependTo($subMenu.children().first('li'));
+			$(this).children('a').prependTo($subMenu.children('li').first());
 			$(this).addClass('menuItem').prepend('<button aria-label="menu" aria-haspopup="true" aria-expanded="false">' + $parentLinkText + '</button');
 
 			if ($(this).hasClass('active')) {
-				var $subMenu = $(this).find('ul');
-				$subMenu.children().first('li').addClass('active');
+				var $subMenu = $(this).children('ul');
+				$subMenu.children('li').first().addClass('active');
 			}
 		}
 	});

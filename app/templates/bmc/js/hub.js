@@ -841,4 +841,53 @@ jQuery(document).ready(function(jq) {
 });
 
 $(window).on("load", function() {
+	// WCAG: label close buttons that have no accessible name
+	$('button.close').each(function() {
+		if (!$(this).attr('aria-label') && !$(this).text().trim()) {
+			$(this).attr('aria-label', 'Close');
+		}
+	});
 });
+
+// WCAG: title iframes injected by third-party embed scripts (e.g., embed.bsky.app)
+(function() {
+	function titleFromIframe(iframe) {
+		if (iframe.getAttribute('title')) return;
+		var src = iframe.getAttribute('src') || '';
+		var label = 'Embedded content';
+		if (src.indexOf('bsky.app') !== -1) label = 'Embedded Bluesky post';
+		else if (src.indexOf('youtube') !== -1) label = 'YouTube video';
+		else if (src.indexOf('vimeo') !== -1) label = 'Vimeo video';
+		else if (src.indexOf('twitter.com') !== -1 || src.indexOf('x.com') !== -1) label = 'Tweet';
+		else {
+			try { var host = new URL(src, location.href).hostname; if (host) label = 'Embedded content from ' + host; } catch (e) {}
+		}
+		iframe.setAttribute('title', label);
+	}
+	function scanAll() {
+		var ifs = document.getElementsByTagName('iframe');
+		for (var i = 0; i < ifs.length; i++) titleFromIframe(ifs[i]);
+	}
+	if (typeof MutationObserver !== 'undefined') {
+		var mo = new MutationObserver(function(muts) {
+			muts.forEach(function(m) {
+				if (m.addedNodes) {
+					for (var i = 0; i < m.addedNodes.length; i++) {
+						var n = m.addedNodes[i];
+						if (n.tagName === 'IFRAME') titleFromIframe(n);
+						else if (n.querySelectorAll) {
+							var found = n.querySelectorAll('iframe');
+							for (var j = 0; j < found.length; j++) titleFromIframe(found[j]);
+						}
+					}
+				}
+			});
+		});
+		mo.observe(document.documentElement, { childList: true, subtree: true });
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', scanAll);
+	} else {
+		scanAll();
+	}
+})();
