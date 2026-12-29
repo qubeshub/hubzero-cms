@@ -33,8 +33,11 @@ textarea {
 textarea:focus,
 input[type="text"]:focus,
 input[type="password"]:focus,
+input[type="email"]:focus,
 input[type="file"]:focus {
 	background-color: #fff;
+	outline: 2px solid @colorAccent;
+	outline-offset: 1px;
 }
 
 .placeholder-support {
@@ -68,7 +71,7 @@ input[type="file"]:focus {
 }
 
 #hubForm fieldset {
-	color: #777;
+	color: #595959;
 	background: #fff;
 	border: 1px solid #e5e5e5;
 	//padding: 0 0px 1.75em 0px;
@@ -238,7 +241,7 @@ input[type="file"]:focus {
 	margin: -1.5em 0 0 10em;
 	text-align: right;
 	font: inherit;
-	color: #aa9;
+	color: @colorTextDarkLight;
 }
 
 #hubForm .submit {
@@ -257,7 +260,7 @@ input[type="file"]:focus {
 }
 
 #hubForm .inactive {
-	color: #aa9;
+	color: @colorTextDarkLight;
 }
 
 #hubForm .explaination {
@@ -296,19 +299,19 @@ input[type="file"]:focus {
 #hubForm span.optional,
 #hubForm span.required {
 	text-transform: uppercase;
-	font-size: xx-small;
+	font-size: 0.8125rem;
 }
 
 #hubForm span.required {
-	color: red;
+	color: #d30000;
 }
 
 #hubForm span.optional {
-	color: #999;
+	color: @colorTextDarkLight;
 }
 
 #hubForm .hint {
-	color: #999;
+	color: @colorTextDarkLight;
 	font-size: 90%;
 }
 

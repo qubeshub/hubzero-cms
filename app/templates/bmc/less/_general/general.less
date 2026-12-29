@@ -83,6 +83,12 @@ a {
 	&:focus {
 		text-decoration: none;
 	}
+
+	// Keyboard focus; the text colour already contrasts with its background
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
 }
 
 hr {
@@ -114,7 +120,7 @@ img {
 
 blockquote {
 	margin-left: 2em;
-	color: #888;
+	color: #595959;
 	position: relative;
 	background-color: #fff;
 

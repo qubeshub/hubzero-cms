@@ -44,14 +44,9 @@
 	}
 
 	// Focus state for keyboard and accessibility
-	&:focus {
-		.tab-focus();
-	}
-
-	// Active state
-	&.active,
-	&:active {
-		outline: 0;
+	&:focus-visible {
+		outline: 2px solid @colorAccent;
+		outline-offset: 2px;
 	}
 
 	// Disabled state
@@ -269,11 +264,6 @@ input[type="submit"].btn {
 	z-index: 2;
 }
 
-.btn-group .dropdown-toggle:active,
-.btn-group.open .dropdown-toggle {
-	outline: 0;
-}
-
 .btn-group > .btn + .dropdown-toggle {
 	padding-left: 0.75em;
 	padding-right: 0.75em;
@@ -409,13 +399,11 @@ button.chromeless {
 }
 
 .playful {
-	outline: none;
 	display: inline-block;
 
 	& > button,
 	& > span {
 		display: inline-block;
-		outline: none;
 		text-transform: uppercase;
 		font-family: @fontSimpleSemiBold;
 		font-size: 0.8rem;

@@ -41,6 +41,11 @@ header.page {
 					&:hover {
 						color: @colorLink;
 					}
+
+					// Links fill the header's height, so draw the ring inside
+					&:focus-visible {
+						outline-offset: -2px;
+					}
 				}
 
 				a.hidden {
@@ -530,7 +535,6 @@ body.slim {
 				position: relative;
 				padding-left: 1.5rem;
 				.transition();
-				outline: none;
 				cursor: pointer;
 				position: absolute;
 				top: 0;

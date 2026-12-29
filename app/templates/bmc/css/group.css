@@ -195,8 +195,9 @@ ul li {
   top: 20px;
   right: 20px;
 }
-.account-details button :focus {
-  outline: none;
+.account-details button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 .account-details button:before,
 .account-details button:after {
@@ -362,8 +363,9 @@ ul li {
   top: 20px;
   right: 20px;
 }
-.group-dash button.close :focus {
-  outline: none;
+.group-dash button.close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 .group-dash button.close:before,
 .group-dash button.close:after {

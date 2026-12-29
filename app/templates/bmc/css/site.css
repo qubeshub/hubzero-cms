@@ -37,8 +37,8 @@ button {
 }
 input[type="submit"]:hover,
 button:hover {
-  background: #008099;
-  border-color: #008099;
+  background: #007a92;
+  border-color: #007a92;
 }
 
 /* Action buttons (<button form="hz-post-action">) stand in for links: undo
@@ -84,6 +84,9 @@ button:where([form="hz-post-action"]:not(.btn)):where(:focus-visible) {
 }
 .sub #system-message-container {
   margin: 0 -50px;
+}
+.sub #system-message dd {
+  z-index: 9;
 }
 #system-message button.close {
   position: absolute;

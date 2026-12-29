@@ -45,8 +45,8 @@ button {
 	transition: all 0.2s ease-out;
 
   &:hover {
-    background: #008099;
-  	border-color: #008099;
+    background: @colorAccent;
+  	border-color: @colorAccent;
   }
 }
 
@@ -97,6 +97,12 @@ button:where([form="hz-post-action"]:not(.btn)):where(:focus-visible) {
 // Notifications
 .sub #system-message-container {
   margin: 0 -50px;
+}
+
+// Stack messages above the submenu (z-index 8) and breadcrumbs (7), which can
+// overflow the bar invisibly and block the close button
+.sub #system-message dd {
+  z-index: 9;
 }
 
 #system-message button.close {

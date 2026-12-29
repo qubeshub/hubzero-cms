@@ -20,6 +20,32 @@
 @commentOptionColor:			#595959;
 @commentOptionHoverColor:		#595959;
 
+// Comment time and date: core's #bfbfbf fails contrast on white (~1.8:1)
+@commentPermalinkColor:			#6e6e6e;
+
+// Message banners: core's pale text on mid-tone backgrounds fails contrast
+// (info 2.2:1, warning 2.2:1, help 2.7:1, success 3.2:1). White on these passes
+// WCAG AA, including where the lighter stripes cross the text (4.7:1 or more).
+// Core's error banner already passes.
+@infoText:						#fff;
+@infoBackground:				#3f69a6;
+@infoBorder:					darken(@infoBackground, 10%);
+
+@warningText:					#fff;
+@warningBackground:				#856614;
+@warningBorder:					darken(@warningBackground, 10%);
+
+@helpText:						#fff;
+@helpBackground:				#7555b5;
+@helpBorder:					darken(@helpBackground, 10%);
+
+@successText:					#fff;
+@successBackground:				#4a751d;
+@successBorder:					darken(@successBackground, 10%);
+
+// Tabs: core's #b5b5b5 fails contrast with white text (~2:1)
+@tabBackground:					#6e6e6e;
+
 // Forms
 @containerDataBackground: darken(@colorLightBorder, 5%);
 
