@@ -12,19 +12,19 @@ $token = Session::getFormToken();
 
 if (is_object($this->mailinglist)) : ?>
 	<form class="mailinglist-signup" action="<?php echo Route::url('index.php?option=com_newsletter'); ?>" method="post">
-		<h4>Subscribe to our newsletter</h4>
+		<h3>Subscribe to our newsletter</h3>
 
 		<?php if (is_object($this->subscription)) : ?>
 			<span><?php echo Lang::txt('You are already subscribed to our newsletter. <br><a href="%s">Manage your newsletter subscriptions.</a>', Route::url('index.php?option=com_newsletter&task=subscribe')); ?></span>
 		<?php else : ?>
 			<div>
 				<label for="email">
-					<input type="text" name="email_<?php echo $token; ?>" id="email" value="<?php echo User::get('email'); ?>" placeholder="email address" data-invalid="<?php echo Lang::txt('MOD_NEWSLETTER_EMAIL_INVALID'); ?>" />
+					<input type="email" name="email_<?php echo $token; ?>" id="email" value="<?php echo User::get('email'); ?>" placeholder="email address" aria-label="Email address" data-invalid="<?php echo Lang::txt('MOD_NEWSLETTER_EMAIL_INVALID'); ?>" />
 				</label>
 
-				<label for="hp1_<?php echo $token; ?>" id="hp1">
+				<label for="hp1_<?php echo $token; ?>" id="hp1" aria-hidden="true">
 					<?php echo Lang::txt('MOD_NEWSLETTER_HONEYPOT'); ?> <span class="optional"><?php echo Lang::txt('MOD_NEWSLETTER_HONEYPOT_LEAVE_BLANK'); ?></span>
-					<input type="text" name="hp1" id="hp1_<?php echo $token; ?>" value="" />
+					<input type="text" name="hp1" id="hp1_<?php echo $token; ?>" value="" tabindex="-1" autocomplete="off" />
 				</label>
 
 				<input type="submit" value="<?php echo Lang::txt('MOD_NEWSLETTER_SIGN_UP'); ?>" id="sign-up-submit" />

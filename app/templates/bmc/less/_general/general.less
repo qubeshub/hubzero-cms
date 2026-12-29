@@ -31,6 +31,20 @@ body {
 	-ms-text-size-adjust: 100%;
 }
 
+/* Visually hidden, still read by assistive technology. Core's actions.css has
+   this too, but the error page doesn't load it */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* Elements */
 /* Prevents sub and sup affecting line-height in all browsers */
 sub,

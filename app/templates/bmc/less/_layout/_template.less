@@ -193,6 +193,7 @@ body > .wrap {
 				.closeButton(20px);
 				top: 1rem;
 				right: 1rem;
+				visibility: hidden; // shown with the panel, below
 			}
 		}
 	}
@@ -212,6 +213,10 @@ body.dashboard-show {
 			& > .dashboard-panel-inner {
 				margin-right: 0;
 				.transition-delay(0.1s);
+
+				& > .close {
+					visibility: visible;
+				}
 			}
 		}
 	}
@@ -439,7 +444,7 @@ footer.global {
 	padding-top: 3rem;
 	padding-bottom: 3rem;
 
-	& > main {
+	& > .footer-content {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -498,6 +503,7 @@ footer.global {
 			border-top: 1px solid #636363;
 			padding-top: 1rem;
 
+			h3,
 			h4 {
 				color: #fff;
 				font-size: 1.1rem;
@@ -642,7 +648,7 @@ footer.global {
 
 	@media (min-width: 500px) {
 
-		& > main {
+		& > .footer-content {
 
 			& > nav {
 
@@ -656,7 +662,7 @@ footer.global {
 
 	@media (min-width: 700px) {
 
-		& > main {
+		& > .footer-content {
 
 			& > nav {
 
@@ -709,7 +715,7 @@ footer.global {
 
 	@media (min-width: 880px) {
 
-		& > main {
+		& > .footer-content {
 			flex-direction: row;
 
 			& > .form {
@@ -789,6 +795,16 @@ footer.global {
 
 		&.menu {
 			max-height: 0;
+
+			.home {
+				margin: 0 0 0.6em;
+				font-size: 1.5rem;
+				line-height: 1.1;
+
+				a {
+					color: @colorLinkOnDark;
+				}
+			}
 
 			& > .inner {
 				overflow: hidden;
@@ -932,6 +948,7 @@ footer.global {
 		right: 2rem;
 		z-index: 2;
 		opacity: 0;
+		visibility: hidden;
 		.transition(opacity ease-in .3s);
 	}
 
@@ -987,6 +1004,7 @@ footer.global {
 
 		.close {
 			opacity: 1;
+			visibility: visible;
 			transition-delay: 1s;
 		}
 

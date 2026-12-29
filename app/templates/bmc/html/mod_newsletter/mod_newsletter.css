@@ -61,7 +61,8 @@
 .mailinglist-signup .optional {
 	color: #aaa;
 }
-.mailinglist-signup input[type=text] {
+.mailinglist-signup input[type=text],
+.mailinglist-signup input[type=email] {
 	display: inline-block;
 	width:100%;
 }

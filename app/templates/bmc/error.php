@@ -111,7 +111,7 @@ Lang::load('tpl_' . $this->template, __DIR__);
 						<div class="search-panel">
 							<div class="text-field">
 								<?php echo Module::position('search'); ?>
-								<a href="#" class="close">Close</a>
+								<button type="button" class="close" aria-label="Close search">Close</button>
 							</div>
 						</div>
 					</div>
@@ -216,7 +216,7 @@ Lang::load('tpl_' . $this->template, __DIR__);
 							<?php } ?>
 						</div>
 					</div>
-					<a href="#" class="close">Close</a>
+					<button type="button" class="close" aria-label="Close dashboard">Close</button>
 				</div>
 			</div>
 		</div>
@@ -231,7 +231,7 @@ Lang::load('tpl_' . $this->template, __DIR__);
 			</div>
 			<div class="subpanel search">
 				<div class="inner">
-					<div class="label">Search</div>
+					<div class="label" aria-hidden="true">Search</div>
 					<?php echo Module::position('search'); ?>
 				</div>
 			</div>
@@ -246,7 +246,7 @@ Lang::load('tpl_' . $this->template, __DIR__);
 				<div class="panel8"></div>
 			</div>
 		</div>
-		<div class="close"></div>
+		<button type="button" class="close" aria-label="Close menu"></button>
 	</div>
 
 		<?php echo Module::position('endpage'); ?>
