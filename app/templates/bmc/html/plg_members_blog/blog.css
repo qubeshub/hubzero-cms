@@ -1,0 +1,20 @@
+@import url("/core/plugins/members/blog/assets/css/blog.css");
+
+/* WCAG AA contrast: core's #999 and #aaa text falls short of 4.5:1 */
+.blog-entries dl.entry-meta {
+	color: #6e6e6e;
+}
+div.entry dl.entry-meta {
+	color: #595959;
+}
+/* Match core's a.edit/a.delete specificity, otherwise its #999 wins */
+dl.entry-meta dd.entry-options a.edit,
+dl.entry-meta dd.entry-options a.delete,
+dl.entry-meta dd.entry-options button.delete {
+	color: #595959;
+}
+.sidenote,
+.sidenote strong,
+.sidenote p {
+	color: #595959;
+}
