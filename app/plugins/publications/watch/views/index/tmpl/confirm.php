@@ -10,7 +10,7 @@ defined('_HZEXEC_') or die();
 
 $this->css();
 
-$link = Route::url($this->publication->link('version') . '&active=watch&confirm=1&action=' . $this->action);
+$link = Route::url($this->link);
 
 // The router decodes query values, so the address is appended afterwards
 if ($this->email)

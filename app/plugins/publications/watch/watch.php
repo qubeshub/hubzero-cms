@@ -89,6 +89,24 @@ class plgPublicationsWatch extends \Hubzero\Plugin\Plugin
 	}
 
 	/**
+	 * Build the (unrouted) link for an action
+	 *
+	 * A publication owned by a group is shown on the group's publications page. There
+	 * "active" is already taken by the group's own tab, so ours goes in "tab_active".
+	 *
+	 * @param   string   $action   subscribe or unsubscribe
+	 * @param   integer  $confirm
+	 * @return  string
+	 */
+	private function _link($action, $confirm = 1)
+	{
+		$base = $this->publication->link('version');
+		$tab  = strpos($base, 'active=publications') === false ? 'active' : 'tab_active';
+
+		return $base . '&' . $tab . '=watch&confirm=' . (int) $confirm . '&action=' . $action;
+	}
+
+	/**
 	 * Show subscription status
 	 *
 	 * @return  string  HTML
@@ -103,6 +121,7 @@ class plgPublicationsWatch extends \Hubzero\Plugin\Plugin
 		// Instantiate a view
 		$view = $this->view('default', 'index')
 			->set('publication', $this->publication)
+			->set('link', $this->_link(''))
 			->set('watching', $watching)
 			->set('watched', \Hubzero\Item\Watch::isWatching(
 				$this->publication->get('id'),
@@ -128,7 +147,7 @@ class plgPublicationsWatch extends \Hubzero\Plugin\Plugin
 		// Login required
 		if (User::isGuest() || !$this->publication->exists())
 		{
-			$subscribeUrl = Route::url($this->publication->link('version') . '&active=watch&action=' . $this->action . '&confirm=' . $confirm, false);
+			$subscribeUrl = Route::url($this->_link($this->action, $confirm), false);
 			$loginUrl = Route::url('index.php?option=com_users&view=login&return=' . base64_encode($subscribeUrl));
 			App::redirect(
 				$loginUrl
@@ -147,6 +166,7 @@ class plgPublicationsWatch extends \Hubzero\Plugin\Plugin
 		{
 			$view = $this->view('confirm', 'index')
 				->set('publication', $this->publication)
+				->set('link', $this->_link($this->action))
 				->set('action', $this->action)
 				->set('email', $email);
 
@@ -284,7 +304,10 @@ class plgPublicationsWatch extends \Hubzero\Plugin\Plugin
 		$name = Config::get('sitename') . ' ' . Lang::txt('PLG_PUBLICATIONS_WATCH_SUBSCRIBER');
 		$email = $subscriber->email;
 
-		$eview->unsubscribeLink = Route::url($this->publication->link('version') . '&active=watch&action=unsubscribe&confirm=1&email=' . $email);
+		// Not escaped, as the plain text message uses this too. The router decodes
+		// query values, so the address is appended afterwards
+		$link = Route::url($this->_link('unsubscribe'), false);
+		$eview->unsubscribeLink = $link . (strstr($link, '?') ? '&' : '?') . 'email=' . urlencode($email);
 
 		// Get profile information
 		if ($subscriber->created_by)
