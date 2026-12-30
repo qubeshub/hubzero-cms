@@ -7,14 +7,39 @@
 	border: 1px solid rgba(0, 0, 0, 0.3);
 }
 
-.group .user-actions a {
-	line-height: 1em;
-}
-
 .group-alias {
 	color: @colorHeadings;
 }
 
 .group .group-identity>span:after {
 	font-size: 60px;
+}
+
+/* WCAG AA contrast */
+.group .user-actions {
+	opacity: 1;
+}
+
+.group .user-actions a,
+.group .user-actions button {
+	color: #888;
+}
+
+.group-meta {
+	color: #6e6e6e;
+}
+
+.group-membership-status.member {
+	border-color: #4a6e24;
+	color: #4a6e24;
+}
+
+.group-membership-status.manager {
+	border-color: #d6005c;
+	color: #d6005c;
+}
+
+.group-membership-status.invitee {
+	border-color: #6e6e6e;
+	color: #6e6e6e;
 }
