@@ -1,0 +1,28 @@
+@import url("/core/components/com_blog/site/assets/css/blog.css");
+
+/* WCAG AA contrast */
+.blog-entries dl.entry-meta {
+	color: #6e6e6e;
+}
+div.entry dl.entry-meta,
+.no-comments {
+	color: #595959;
+}
+dl.entry-meta dd.entry-options a,
+dl.entry-meta dd.entry-options button.delete {
+	color: #767676;
+}
+
+/* Core's .com_blog .subject h3 removes the padding from this heading */
+.com_blog .subject .entry-author h3 {
+	padding: 1em;
+}
+
+/* The tags sit inside .entry-content, whose numbered list style and lack of
+   spacing would otherwise apply to them */
+.entry-content ol.tags {
+	list-style: none;
+}
+.entry .entry-content ol.tags li {
+	margin: 0.25em;
+}
