@@ -64,6 +64,8 @@ if ($primary != 'hubzero' && !isset($refl[$primary]))
 	<header id="content-header">
 		<h2><?php echo $this->escape($this->params->get('page_heading')) ?></h2>
 	</header>
+<?php else : ?>
+	<h2 class="sr-only"><?php echo Lang::txt('COM_USERS_LOGIN'); ?></h2>
 <?php endif; ?>
 
 <section class="main section">
@@ -122,25 +124,25 @@ if ($primary != 'hubzero' && !isset($refl[$primary]))
 				<form action="<?php echo Route::url('index.php', true, true); ?>" method="post" class="login_form">
 					<div class="input-wrap">
 						<?php if (isset($user) && is_object($user) && !$user->get('block') && $user->get('username') != '') : ?>
-							<input type="hidden" name="username" value="<?php echo $user->get('username'); ?>" />
-							<div class="existing-name"><?php echo $user->get('name'); ?></div>
-							<div class="existing-email"><?php echo $user->get('email'); ?></div>
+							<input type="hidden" name="username" value="<?php echo $this->escape($user->get('username')); ?>" />
+							<div class="existing-name"><?php echo $this->escape($user->get('name')); ?></div>
+							<div class="existing-email"><?php echo $this->escape($user->get('email')); ?></div>
 						<?php else : ?>
 							<div class="label-input-pair username">
 								<label for="username"><?php echo Lang::txt('COM_USERS_LOGIN_USERNAME'); ?>:</label>
-								<input tabindex="1" type="text" name="username" id="username" class="username" placeholder="<?php echo strtolower(Lang::txt('COM_USERS_LOGIN_USERNAME')); ?>" />
+								<input type="text" name="username" id="username" class="username" autocomplete="username" required aria-required="true" />
 							</div>
 						<?php endif; ?>
 						<div class="label-input-pair">
 							<label for="password"><?php echo Lang::txt('COM_USERS_LOGIN_PASSWORD'); ?>:</label>
-							<input tabindex="2" type="password" name="passwd" id="password" class="passwd" placeholder="<?php echo strtolower(Lang::txt('COM_USERS_LOGIN_PASSWORD')); ?>" autocomplete="off" />
+							<input type="password" name="passwd" id="password" class="passwd" autocomplete="current-password" required aria-required="true" />
 							<div class="spinner">
 								<div class="bounce1"></div>
 								<div class="bounce2"></div>
 								<div class="bounce3"></div>
 							</div>
 						</div>
-						<div class="input-error"></div>
+						<div class="input-error" role="alert"></div>
 					</div>
 					<div class="submission">
 						<input type="submit" value="<?php echo Lang::txt('COM_USERS_LOGIN'); ?>" class="login-submit btn btn-primary" />

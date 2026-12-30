@@ -1,4 +1,4 @@
-@import url("/core/components/com_login/site/assets/css/login.css");
+@import url("/core/components/com_users/site/assets/css/login.css");
 
 .primary .auth {
 	-webkit-box-sizing: content-box;
@@ -9,4 +9,33 @@
 .primary .upper {
 	height: auto;
 	padding: 20px 0 50px;
+}
+
+/* Show the field labels; core hides them visually and relies on placeholders */
+.auth .label-input-pair label {
+	position: static;
+	display: block;
+	width: auto;
+	height: auto;
+	margin: 0 0 4px;
+	overflow: visible;
+	clip: auto;
+	white-space: normal;
+	font-weight: 600;
+}
+/* Keep the loading dots inside the password box, now that a label sits above it */
+.auth .spinner {
+	top: auto;
+	bottom: 14px;
+}
+
+.auth .forgots a,
+.auth .forgots a:hover {
+	color: #4a6e24;
+}
+.auth input[type="text"]:focus,
+.auth input[type="password"]:focus,
+.auth input[type="submit"]:focus {
+	outline: 2px solid #00758c;
+	outline-offset: 2px;
 }
