@@ -19,3 +19,36 @@
 	left: -0.1em;
 	top: 0;
 }
+
+/* WCAG AA contrast */
+.post .stats,
+.attribution,
+.attribution a,
+.new-post a,
+.new-post a:visited,
+.new-collection a,
+.new-collection a:visited {
+	color: #595959;
+}
+.linker-button,
+.qq-upload-button,
+.qq-upload-drop-area {
+	color: #595959 !important; /* core's rule is !important too */
+}
+.post .content:after,
+p.overview .options a {
+	color: #767676;
+}
+/* Underline the active view and sort icons. All of them get the border so they
+   stay lined up; the negative margin keeps them where they were */
+p.overview .options a,
+p.overview .options a:hover {
+	box-sizing: content-box;
+	padding-bottom: 0.15em;
+	border-bottom: 3px solid transparent;
+	margin-bottom: calc(-0.15em - 3px);
+}
+p.overview .options a.selected,
+p.overview .options a.selected:hover {
+	border-bottom: 3px solid #333;
+}
