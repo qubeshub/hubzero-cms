@@ -147,7 +147,7 @@
 		border: 4px solid #ecd8cf;
 	}
 	ul#status-bar li a.c_pending {
-		color: #CCC;
+		color: #6e6e6e;
 	}
 	.submit-area {
 		margin: 3em 0;
@@ -348,7 +348,7 @@
 	.item-details {
 		display: block;
 		margin-left: 0;
-		color: #999;
+		color: #6e6e6e;
 		font-size: 0.8em;
 		padding-right: 3em;
 		padding-left: 0;
@@ -356,7 +356,7 @@
 	.item-sub-details {
 		display: block;
 		margin-left: 0;
-		color: #999;
+		color: #6e6e6e;
 		padding-left: 3em;
 	}
 	ul.itemlist li.item-new,
@@ -414,13 +414,13 @@
 		height: 22px;
 		font-size: 22px;
 		font-family: 'Fontcons';
-		color: #d1dcd9;
+		color: #888;
 		border: none;
 		content: "";
 	}
 	.item-options a:hover:before,
 	.item-options button.item-remove:hover:before {
-		color: #5ec1da;
+		color: #00758c;
 	}
 	.item-options a.item-moveup,
 	.item-options a.item-movedown {
@@ -428,7 +428,7 @@
 		width: 22px;
 		height: 22px;
 		font-size: 22px;
-		color: #d1dcd9;
+		color: #888;
 		border: none;
 		overflow: hidden;
 		white-space: nowrap;
@@ -885,8 +885,17 @@
 		margin-top: 0.3em;
 		color: #333;
 	}
-	.optional, .required {
-		font-size: 80%;
+	/* Same as the site's #hubForm markers. "span" is needed to beat the plain class
+	   rules in com_projects' projects.css, which loads later */
+	span.required, span.optional {
+		font-size: 0.8125rem;
+		font-weight: normal;
+	}
+	span.required {
+		color: #d30000;
+	}
+	span.optional {
+		color: #6e6e6e;
 	}
 	.optional {
 		text-transform: uppercase;
@@ -894,11 +903,11 @@
 	}
 	ul#status-bar li a.c_incomplete:before {
 		content: "\2714";
-		color: #999;
+		color: #6e6e6e;
 		font-size: 12px;
 	}
 	ul#status-bar li a.c_incomplete {
-		color: #999;
+		color: #6e6e6e;
 	}
 	a.more-content {
 		font-size: 85%;
@@ -970,7 +979,7 @@
 	.starred:before {
 		position: absolute;
 		z-index: 1000;
-		color: #5ec1da;
+		color: #00758c;
 		margin-left: -0.3em;
 		margin-top: 0;
 		width: 25px;

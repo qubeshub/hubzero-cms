@@ -48,9 +48,6 @@
 		background-position: 0 2px;
 		font-weight: normal;
 	}
-	.required, .optional {
-		font-size: 9px !important;
-	}
 	.version-title {
 		display: block;
 		margin-top: 0.3em;
@@ -325,18 +322,18 @@
 	}
 	ul#status-bar li a.c_passed:before {
 		content: "\2714";
-		color: #64a16e;
+		color: #4a6e24;
 	}
 	ul#status-bar li a.c_failed:before {
 		content: "\2716";
-		color: #a16f64;
+		color: #8f5648;
 	}
 	ul#status-bar li a.c_incomplete:before {
 		content: "\26A0";
 		color: red;
 	}
 	ul#status-bar li a.c_passed {
-		color: #64a16e;
+		color: #4a6e24;
 	}
 	ul#status-bar.moving li.active:after,
 	ul#status-bar li a:before {
@@ -352,10 +349,10 @@
 	}
 	ul#status-bar li a.c_wip:before,
 	ul#status-bar li a.c_wip {
-		color: orange;
+		color: #a35a00;
 	}
 	ul#status-bar li a.c_failed {
-		color: #a16f64;
+		color: #8f5648;
 	}
 	ul#status-bar li a.c_incomplete {
 		color: red;

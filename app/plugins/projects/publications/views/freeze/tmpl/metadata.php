@@ -18,6 +18,19 @@ $aliasmap = $this->manifest->params->aliasmap;
 $field    = $this->manifest->params->field;
 $value    = $this->pub && isset($this->pub->$field) ? $this->pub->$field : null;
 
+// The metadata field holds every element's value, each in its own <nb:alias> tag.
+// Get just this element's.
+if ($field == 'metadata')
+{
+	$data = array();
+	preg_match_all("#<nb:(.*?)>(.*?)</nb:(.*?)>#s", $value ? $value : '', $matches, PREG_SET_ORDER);
+	foreach ($matches as $match)
+	{
+		$data[$match[1]] = $match[2];
+	}
+	$value = isset($data[$aliasmap]) ? trim($data[$aliasmap]) : null;
+}
+
 $editor = $this->manifest->params->input == 'editor' ? 1 : 0;
 $aboutTxt = $this->manifest->adminTips
 		? $this->manifest->adminTips
