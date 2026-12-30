@@ -1,0 +1,13 @@
+@import url("/core/plugins/members/profile/assets/css/profile.css");
+
+/* WCAG AA contrast */
+#profile li .section-content .key,
+#profile li.section.hidden .key,
+#profile li.section.hidden .value,
+#profile li .section-edit a {
+	color: #595959;
+}
+#profile li.section.hidden .key:before,
+#profile li.section.private .key:before {
+	color: #767676;
+}
