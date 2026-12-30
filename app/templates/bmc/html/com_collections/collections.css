@@ -53,3 +53,23 @@ section.main {
 #posts {
   margin: 0 -10px;
 }
+
+/* WCAG AA contrast */
+.new-post a,
+.new-post a:visited,
+.new-collection a,
+.new-collection a:visited,
+.linker-button,
+.qq-upload-button,
+.qq-upload-drop-area {
+	color: #595959;
+}
+/* :visited above would otherwise win over core's hover color */
+.new-post a:hover,
+.new-collection a:hover {
+	color: #333;
+}
+.post .content:after,
+.file-list li:before {
+	color: #767676;
+}
