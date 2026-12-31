@@ -8,3 +8,10 @@
 .supportingdocs .extras {
 	margin-left: 1em;
 }
+
+/* WCAG AA contrast: core uses #999 and #ccc for the file type and size */
+.supportingdocs small,
+.supportingdocs span,
+.supportingdocs .extras {
+	color: #6e6e6e;
+}

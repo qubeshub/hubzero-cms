@@ -120,3 +120,8 @@
 		padding-top: 60px;
 	}
 }
+
+/* WCAG AA contrast: file type and size on the supporting documents tab */
+.supportingdocs .caption {
+	color: #6e6e6e;
+}
