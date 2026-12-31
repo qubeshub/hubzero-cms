@@ -1,29 +1,28 @@
-@import "../../less/_mixins/mixins";
-@import "../../less/_vars/vars";
+@import (css) url("/core/modules/mod_notices/assets/css/mod_notices.css");
 
 .modnotices {
   position: fixed !important;
-  background: #f36d06;
   bottom: 0;
   top: inherit !important;
   width: calc(100% - 7px);
-  .padContain();
-  color: #fff;
+  padding-right: 20px;
+  padding-left: 20px;
   z-index: 600 !important;
 
-  p {
-    padding-right: 6rem;
-    position: relative;
+  /* Core's orange is just short of WCAG AA contrast with white text */
+  &.medium {
+    background-color: #c24e00;
   }
 
-  .close {
-    position: absolute;
-    /* float: right; */
-    color: #fff;
-    border: 1px solid;
-    padding: 2px 5px;
-    top: 50%;
-    right: 0;
-    transform: translate(0, -50%);
+  /* Keep the hidden "close" text from peeking out beside the icon */
+  .close:before {
+    margin-right: 0.5rem;
   }
+}
+
+/* Super group templates remove the side padding with !important, which puts
+   the icons against the edges of the bar */
+#group-body .modnotices {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
 }
