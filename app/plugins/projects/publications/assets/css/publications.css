@@ -384,10 +384,10 @@
 /* Status color
 --------------------------------------------- */
 	.published {
-		color: #52ad4b;
+		color: #4a6e24;
 	}
 	.draft, .ready {
-		color: #dd861e;
+		color: #a85400;
 	}
 	.posted {
 		color: #34b0d9;
@@ -399,7 +399,7 @@
 		color: #999;
 	}
 	.pending {
-		color: orange !important;
+		color: #a85400 !important;
 	}
 
 /* Publication status

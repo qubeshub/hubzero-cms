@@ -1,0 +1,15 @@
+@import url("/core/plugins/projects/feed/assets/css/feed.css");
+
+/* WCAG AA contrast: core uses #aaa */
+.activity-details,
+.activity-details a {
+	color: #6e6e6e;
+}
+.activity-options ul > li > a:before,
+.activity-options ul > li > button:before {
+	color: #767676;
+}
+/* Core fades these icons to 50% until the update is hovered */
+.activity-options {
+	opacity: 0.8;
+}

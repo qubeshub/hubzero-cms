@@ -32,3 +32,10 @@
   padding-left: 20px !important;
   padding-right: 20px !important;
 }
+/* com_projects styles .notice as a cream box with brown text */
+.modnotices .notice {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: inherit;
+}
