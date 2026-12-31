@@ -449,6 +449,9 @@
 		margin: 0.5em 2em;
 		color: red;
 	}
+	.activity-content.published:before {
+		content: "";
+	}
 
 /* Publications - Audience skill level
 --------------------------------------------- */
@@ -1989,6 +1992,10 @@
 
 .pub-thumb {
 	position: relative;
+}
+/* In the sidebar the thumbnail sits beside the text */
+.sidebox .pub-thumb {
+	position: absolute;
 }
 
 .num {

@@ -1,0 +1,6 @@
+@import url("/core/plugins/projects/watch/assets/css/watch.css");
+
+/* Space between the feed icon and the text */
+.watch:before {
+	margin-right: 0.75rem;
+}

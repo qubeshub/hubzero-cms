@@ -52,6 +52,11 @@
   color: #c9c4bc;
   font-family: "Fontcons";
   content: attr(data-icon);
+  line-height: 1; /* centers the icon on the text */
+}
+/* Position the icon against its own link, not the item and its submenu */
+.main-menu ul.projecttools li a {
+  position: relative;
 }
 .main-menu ul.projecttools li a:hover:before,
 .main-menu ul.projecttools li a:hover {
