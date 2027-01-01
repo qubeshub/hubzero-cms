@@ -1,4 +1,4 @@
-@import url("/app/plugins/publications/share/assets/css/share.css");
+@import url("/core/plugins/publications/share/assets/css/share.css");
 [class^=share_]:before, [class*=" share_"]:before {
   font-size: 2rem;
   height: 2rem;
